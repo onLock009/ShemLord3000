@@ -25,6 +25,7 @@
   <meta name="ext-resource-dependency" content="./assets/kunstwerk.png">
   <script src="./slot-engine.js"></script>
   <meta name="ext-resource-dependency" content="./assets/bgm.mp3">
+  <meta name="ext-resource-dependency" content="./assets/shem-mode.mp3">
   <meta name="ext-resource-dependency" content="./assets/loud-sound.mp3">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@500;600;700&family=Anton&display=swap" rel="stylesheet">
   <style>
@@ -61,19 +62,22 @@
 
 <div style="position:relative; width:100vw; min-height:100vh; margin:0; background: radial-gradient(ellipse at 50% 40%, rgba(8,4,22,0.42), rgba(5,2,16,0.86) 78%), linear-gradient(180deg, rgba(6,3,18,0.72), rgba(5,2,14,0.8)), url('./assets/background.jpg') center center / cover no-repeat; font-family:'Inter',sans-serif; display:flex; flex-direction:column; justify-content:center; padding:24px; gap:16px; box-sizing:border-box; overflow:visible;">
 
-  <audio ref="{{ setAudioRef }}" src="./assets/bgm.mp3" loop="{{ true }}" style="display:none;"></audio>
+  <audio ref="{{ setGoodBoyRef }}" src="./assets/bgm.mp3" loop="{{ true }}" style="display:none;"></audio>
+  <audio ref="{{ setShemRef }}" src="./assets/shem-mode.mp3" loop="{{ true }}" style="display:none;"></audio>
 
   <sc-if value="{{ tumbleMultiplier }}" hint-placeholder-val="{{ false }}">
 
   </sc-if>
 
   <div style="position:fixed; inset:0; pointer-events:none; z-index:12; overflow:hidden;">
+    <sc-if value="{{ shemMode }}" hint-placeholder-val="{{ false }}">
     <sc-for list="{{ flourPiles }}" as="pile" hint-placeholder-count="0">
       <img src="./assets/flour-sprite.png" alt="" style="position:absolute; top:0; left:0; width:{{ pile.size }}; height:auto; opacity:0.92; filter:drop-shadow(0 6px 14px rgba(0,0,0,0.45)); animation:{{ pile.anim }};will-change:transform;" />
     </sc-for>
     <sc-for list="{{ artPieces }}" as="art" hint-placeholder-count="0">
       <img src="./assets/kunstwerk.png" alt="" style="position:absolute; top:0; left:0; width:{{ art.size }}; height:auto; opacity:0.9; filter:drop-shadow(0 6px 16px rgba(0,0,0,0.5)); animation:{{ art.anim }};will-change:transform;" />
     </sc-for>
+    </sc-if>
   </div>
 
   <div style="position:relative; display:grid; grid-template-columns:minmax(0,420px) minmax(280px,1fr) minmax(0,420px); gap:clamp(16px,3vw,56px); align-items:center; justify-content:center; z-index:1; max-width:1600px; margin:0 auto; width:100%; box-sizing:border-box; padding:0 16px;">
@@ -212,6 +216,9 @@
       <button onclick="{{ openInfo }}" title="Spielinfos" style="width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,226,122,0.7); background:linear-gradient(160deg,rgba(58,31,92,0.7),rgba(18,10,46,0.85)); color:#ffe27a; display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:22px; font-weight:900; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 22px rgba(255,214,102,0.55), inset 0 1px 0 rgba(255,255,255,0.3);" style-active="transform:translateY(0) scale(.97);">i</button>
       <button onclick="{{ toggleMute }}" title="Musik" style="width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,226,122,0.7); background:linear-gradient(160deg,rgba(58,31,92,0.7),rgba(18,10,46,0.85)); color:#ffe27a; display:flex; align-items:center; justify-content:center; font-size:19px; cursor:pointer; opacity:{{ muteOpacity }}; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 22px rgba(255,214,102,0.55), inset 0 1px 0 rgba(255,255,255,0.3);" style-active="transform:translateY(0) scale(.97);">♪</button>
       <button onclick="{{ openSim }}" title="RTP-Simulation" style="width:46px; height:46px; border-radius:50%; border:2px solid rgba(143,211,255,0.7); background:linear-gradient(160deg,rgba(24,58,92,0.7),rgba(10,20,46,0.85)); color:#8fd3ff; display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:12px; font-weight:900; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#d6efff; color:#d6efff; box-shadow:0 0 22px rgba(143,211,255,0.55), inset 0 1px 0 rgba(255,255,255,0.3);" style-active="transform:translateY(0) scale(.97);">SIM</button>
+      <button onclick="{{ toggleShemMode }}" title="Modus wechseln" style="display:flex; align-items:center; gap:8px; padding:11px 18px; border-radius:999px; border:2px solid {{ modeBorder }}; background:{{ modeBg }}; color:{{ modeColor }}; font-family:'Cinzel',serif; font-weight:900; font-size:11px; letter-spacing:.1em; cursor:pointer; white-space:nowrap; transition:all .24s cubic-bezier(.2,.9,.3,1); box-shadow:{{ modeShadow }};" style-hover="transform:translateY(-3px) scale(1.04); box-shadow:0 12px 30px rgba(0,0,0,0.5), 0 0 34px {{ modeGlow }};" style-active="transform:translateY(0) scale(.97);">
+        <span style="font-size:15px;">{{ modeIcon }}</span>{{ modeLabel }}
+      </button>
       <div style="width:1px; height:38px; background:linear-gradient(180deg,transparent,rgba(255,226,122,0.4),transparent);"></div>
       <div style="font-family:'Inter',sans-serif; font-size:17px; line-height:1.5;">
         <div style="letter-spacing:.06em; color:#a99cc4; font-size:11px; font-weight:700;">GUTHABEN</div>
@@ -400,7 +407,20 @@ class Component extends DCLogic {
     credit: 100000, betIndex: 4, tumbleMultiplier: 0, freeSpinsLeft: 0, engineReady: false,
     muted: false, simOpen: false, simRunning: false, simProgress: 0, simStats: null, anteMode: 'none',
     armedSpin: null, buyConfirmOpen: null, autoSpinTarget: 20, autoRemaining: 0,
-    infoOpen: false, paytableOpen: false, turbo: false
+    infoOpen: false, paytableOpen: false, turbo: false, shemMode: false
+  };
+
+  /* Shem mode swaps the soundtrack and turns on the flying sprites. */
+  toggleShemMode = () => {
+    const next = !this.state.shemMode;
+    this.setState({ shemMode: next });
+    const from = next ? this.goodBoyEl : this.shemEl;
+    if (from) { from.pause(); from.currentTime = 0; }
+    this.audioEl = next ? this.shemEl : this.goodBoyEl;
+    if (!this.audioEl) return;
+    this.audioEl.volume = 0.4;
+    this.audioEl.muted = this.state.muted;
+    this.audioEl.play().catch(() => {});
   };
 
   toggleTurbo = () => this.setState(s => ({ turbo: !s.turbo }));
@@ -465,7 +485,7 @@ class Component extends DCLogic {
     const betLevels = this.math.betLevels;
     const startIdx = betLevels.indexOf(2) >= 0 ? betLevels.indexOf(2) : Math.floor(betLevels.length / 2);
     this.setState({ engineReady: true, grid: this.engine.idleGrid(), betIndex: startIdx });
-    if (this.audioEl) { this.audioEl.volume = 0.4; this.audioEl.muted = this.state.muted; this.audioEl.play().catch(() => {}); }
+    this.syncAudio();
   }
 
   componentWillUnmount() { this.alive = false; this.timers.forEach(clearTimeout); }
@@ -679,11 +699,32 @@ class Component extends DCLogic {
     this.setState(s => ({ betIndex: Math.max(0, s.betIndex - 1), armedSpin: null }));
   };
 
-  setAudioRef = (el) => { this.audioEl = el; };
+  /* Two literal-src <audio> elements instead of one with a {{ hole }}, so the
+     standalone bundle can actually inline both tracks. audioEl points at the live one. */
+  setGoodBoyRef = (el) => { this.goodBoyEl = el; this.syncAudio(); };
+  setShemRef = (el) => { this.shemEl = el; this.syncAudio(); };
+
+  /* Resolve the live track from state rather than from ref-callback ordering. */
+  syncAudio() {
+    this.audioEl = this.state.shemMode ? this.shemEl : this.goodBoyEl;
+    if (!this.audioEl) return;
+    this.audioEl.volume = 0.4;
+    this.audioEl.muted = this.state.muted;
+    this.audioEl.play().catch(() => {
+      /* Autoplay blocked until the first gesture — retry once on any click. */
+      if (this.audioUnlockBound) return;
+      this.audioUnlockBound = true;
+      const unlock = () => {
+        if (this.audioEl) this.audioEl.play().catch(() => {});
+        window.removeEventListener('pointerdown', unlock);
+      };
+      window.addEventListener('pointerdown', unlock);
+    });
+  }
   toggleMute = () => {
     const next = !this.state.muted;
     this.setState({ muted: next });
-    if (this.audioEl) this.audioEl.muted = next;
+    [this.goodBoyEl, this.shemEl].forEach(el => { if (el) el.muted = next; });
   };
 
   openSim = () => this.setState({ simOpen: true });
@@ -784,7 +825,21 @@ class Component extends DCLogic {
       freeSpinsLeft: this.state.freeSpinsLeft,
       inFreeSpins: !!this.freeRound,
       showControls: !this.freeRound,
-      setAudioRef: this.setAudioRef,
+      setGoodBoyRef: this.setGoodBoyRef,
+      setShemRef: this.setShemRef,
+      shemMode: this.state.shemMode,
+      toggleShemMode: this.toggleShemMode,
+      modeLabel: this.state.shemMode ? 'GOOD BOY MODUS AKTIVIEREN' : 'SHEM MODUS AKTIVIEREN',
+      modeIcon: this.state.shemMode ? '☾' : '☠',
+      modeBorder: this.state.shemMode ? '#8fd3ff' : '#ff8ade',
+      modeBg: this.state.shemMode
+        ? 'linear-gradient(140deg,rgba(46,110,168,0.45),rgba(10,20,46,0.7))'
+        : 'linear-gradient(140deg,rgba(178,28,120,0.45),rgba(56,10,40,0.7))',
+      modeColor: this.state.shemMode ? '#d6efff' : '#ffd0f2',
+      modeGlow: this.state.shemMode ? 'rgba(143,211,255,0.6)' : 'rgba(255,138,222,0.65)',
+      modeShadow: this.state.shemMode
+        ? '0 0 22px rgba(143,211,255,0.45), inset 0 1px 0 rgba(255,255,255,0.16)'
+        : '0 0 22px rgba(255,138,222,0.45), inset 0 1px 0 rgba(255,255,255,0.16)',
       toggleMute: this.toggleMute,
       muteOpacity: this.state.muted ? 0.4 : 1,
       openSim: this.openSim,
