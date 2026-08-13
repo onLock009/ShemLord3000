@@ -41,6 +41,7 @@
     @keyframes orbLand { 0%{ transform:scale(2.2) rotate(-28deg); opacity:0; } 40%{ opacity:1; } 68%{ transform:scale(.85) rotate(8deg); } 100%{ transform:scale(1) rotate(0); opacity:1; } }
     @keyframes orbRing { 0%{ transform:scale(.5); opacity:1; } 100%{ transform:scale(1.9); opacity:0; } }
     @keyframes orbCollect { 0%{ transform:scale(1); opacity:1; } 30%{ transform:scale(1.55); } 100%{ transform:scale(.12); opacity:0; } }
+    @keyframes fsTotalPulse { 0%,100%{ box-shadow:inset 0 0 0 1px rgba(255,159,240,0.5), inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 26px rgba(0,0,0,0.5), 0 0 24px rgba(236,79,224,0.22); } 50%{ box-shadow:inset 0 0 0 1px rgba(255,199,247,0.85), inset 0 1px 0 rgba(255,255,255,0.2), 0 8px 26px rgba(0,0,0,0.5), 0 0 46px rgba(236,79,224,0.6); } }
     @keyframes scatterHalo { 0%,100%{ transform:scale(.9); opacity:.45; } 50%{ transform:scale(1.12); opacity:.95; } }
     @keyframes scatterRing { 0%{ transform:scale(.8); opacity:.95; } 70%{ opacity:.15; } 100%{ transform:scale(1.4); opacity:0; } }
     @keyframes tickerRun { 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
@@ -84,13 +85,17 @@
 
     <div style="display:flex; flex-direction:column; align-items:center; gap:16px; width:100%;">
       <sc-if value="{{ inFreeSpins }}" hint-placeholder-val="{{ false }}">
-        <div style="background:linear-gradient(135deg,#ffe27a,#c9922f); border:3px solid #7a5417; border-radius:14px; padding:18px; text-align:center; width:100%; box-sizing:border-box;">
+        <div style="background:linear-gradient(150deg,#fff3c4,#e0b13c 55%,#b8801f); border-radius:16px; padding:18px; text-align:center; width:100%; box-sizing:border-box; box-shadow:0 14px 34px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(122,84,23,0.75), inset 0 1px 0 rgba(255,255,255,0.55);">
           <div style="font-family:'Cinzel',serif; font-weight:900; font-size:38px; color:#5a2b0c;">{{ tumbleMultiplier }}x</div>
           <div style="font-family:'Inter',sans-serif; font-weight:700; font-size:14px; color:#5a2b0c; letter-spacing:1px;">TOTAL MULTIPLIER</div>
         </div>
-        <div style="background:linear-gradient(135deg,#4a1f8a,#2a0f52); border:3px solid #ffe27a; border-radius:14px; padding:18px; text-align:center; width:100%; box-sizing:border-box;">
+        <div style="background:linear-gradient(160deg,rgba(74,31,138,0.9),rgba(28,10,58,0.95)); border-radius:16px; padding:18px; text-align:center; width:100%; box-sizing:border-box; box-shadow:0 14px 34px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(255,226,122,0.5), inset 0 1px 0 rgba(255,255,255,0.12);">
           <div style="font-family:'Inter',sans-serif; font-weight:700; font-size:14px; color:#dbc4ff; letter-spacing:1px;">FREE SPINS LEFT</div>
           <div style="font-family:'Cinzel',serif; font-weight:900; font-size:38px; color:#fff;">{{ freeSpinsLeft }}</div>
+        </div>
+        <div style="background:linear-gradient(160deg,rgba(140,24,132,0.75),rgba(38,6,44,0.92)); border-radius:16px; padding:18px; text-align:center; width:100%; box-sizing:border-box; box-shadow:0 14px 34px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(255,159,240,0.5), inset 0 1px 0 rgba(255,255,255,0.12), 0 0 34px rgba(236,79,224,0.22);">
+          <div style="font-family:'Inter',sans-serif; font-weight:800; font-size:11px; color:#ffc9f4; letter-spacing:.16em;">GESAMTGEWINN</div>
+          <div style="font-family:'Cinzel',serif; font-weight:900; font-size:34px; color:#fff; text-shadow:0 0 28px rgba(255,159,240,0.8);">{{ fsTotalWinDisplay }}</div>
         </div>
       </sc-if>
       <sc-if value="{{ showControls }}" hint-placeholder-val="{{ true }}">
@@ -219,19 +224,36 @@
       <button onclick="{{ toggleShemMode }}" title="Modus wechseln" style="display:flex; align-items:center; gap:8px; padding:11px 18px; border-radius:999px; border:2px solid {{ modeBorder }}; background:{{ modeBg }}; color:{{ modeColor }}; font-family:'Cinzel',serif; font-weight:900; font-size:11px; letter-spacing:.1em; cursor:pointer; white-space:nowrap; transition:all .24s cubic-bezier(.2,.9,.3,1); box-shadow:{{ modeShadow }};" style-hover="transform:translateY(-3px) scale(1.04); box-shadow:0 12px 30px rgba(0,0,0,0.5), 0 0 34px {{ modeGlow }};" style-active="transform:translateY(0) scale(.97);">
         <span style="font-size:15px;">{{ modeIcon }}</span>{{ modeLabel }}
       </button>
-      <div style="width:1px; height:38px; background:linear-gradient(180deg,transparent,rgba(255,226,122,0.4),transparent);"></div>
-      <div style="font-family:'Inter',sans-serif; font-size:17px; line-height:1.5;">
-        <div style="letter-spacing:.06em; color:#a99cc4; font-size:11px; font-weight:700;">GUTHABEN</div>
-        <div style="font-family:'Cinzel',serif; font-weight:900; font-size:22px; color:#ffe27a; text-shadow:0 0 16px rgba(255,214,102,0.45);">{{ creditDisplay }}</div>
-        <div style="color:#c9b8e6; font-size:12px;">{{ betCaption }} <b style="color:#ffe27a;">{{ betCaptionValue }}</b></div>
+      <div style="width:1px; height:44px; background:linear-gradient(180deg,transparent,rgba(255,226,122,0.45),transparent);"></div>
+      <div style="display:flex; gap:10px;">
+        <div style="position:relative; padding:9px 16px; border-radius:13px; background:linear-gradient(165deg,rgba(58,31,92,0.55),rgba(10,5,26,0.8)); box-shadow:inset 0 0 0 1px rgba(255,226,122,0.28), inset 0 1px 0 rgba(255,255,255,0.1), 0 6px 18px rgba(0,0,0,0.4); min-width:132px;">
+          <div style="letter-spacing:.16em; color:#a99cc4; font-size:9.5px; font-weight:800; font-family:'Inter',sans-serif;">GUTHABEN</div>
+          <div style="font-family:'Cinzel',serif; font-weight:900; font-size:21px; color:#ffe27a; text-shadow:0 0 18px rgba(255,214,102,0.5); line-height:1.2; white-space:nowrap;">{{ creditDisplay }}</div>
+        </div>
+        <div style="position:relative; padding:9px 16px; border-radius:13px; background:linear-gradient(165deg,rgba(58,31,92,0.55),rgba(10,5,26,0.8)); box-shadow:inset 0 0 0 1px rgba(255,226,122,0.28), inset 0 1px 0 rgba(255,255,255,0.1), 0 6px 18px rgba(0,0,0,0.4); min-width:132px;">
+          <div style="letter-spacing:.16em; color:#a99cc4; font-size:9.5px; font-weight:800; font-family:'Inter',sans-serif; white-space:nowrap;">{{ betCaption }}</div>
+          <div style="font-family:'Cinzel',serif; font-weight:900; font-size:21px; color:{{ betValueColor }}; text-shadow:{{ betValueGlow }}; line-height:1.2; white-space:nowrap;">{{ betCaptionValue }}</div>
+          <sc-if value="{{ anteActive }}" hint-placeholder-val="{{ false }}">
+            <div style="color:#8f7fb8; font-size:9.5px; font-family:'Inter',sans-serif; letter-spacing:.05em;">{{ betBaseNote }}</div>
+          </sc-if>
+        </div>
       </div>
     </div>
 
-    <div style="text-align:center;">
-      <div style="font-family:'Cinzel',serif; font-weight:900; font-size:34px; color:#ffe27a; text-shadow:0 0 28px rgba(255,214,102,0.5), 0 2px 4px rgba(0,0,0,0.6); letter-spacing:.04em;">WIN {{ winDisplay }}</div>
-      <sc-if value="{{ inFreeSpins }}" hint-placeholder-val="{{ false }}">
-        <div style="font-family:'Inter',sans-serif; font-size:16px; color:#dbeeff;">FREE SPINS LEFT {{ freeSpinsLeft }}</div>
-      </sc-if>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+      <div style="display:flex; align-items:stretch; gap:10px;">
+        <div style="position:relative; padding:8px 26px; border-radius:15px; background:linear-gradient(165deg,rgba(58,31,92,0.5),rgba(10,5,26,0.78)); box-shadow:inset 0 0 0 1px rgba(255,226,122,0.35), inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 22px rgba(0,0,0,0.45); text-align:center;">
+          <div style="letter-spacing:.22em; color:#a99cc4; font-size:9.5px; font-weight:800; font-family:'Inter',sans-serif;">GEWINN</div>
+          <div style="font-family:'Cinzel',serif; font-weight:900; font-size:32px; color:#ffe27a; text-shadow:0 0 30px rgba(255,214,102,0.6), 0 2px 4px rgba(0,0,0,0.6); letter-spacing:.03em; line-height:1.15; white-space:nowrap;">{{ winDisplay }}</div>
+        </div>
+        <sc-if value="{{ inFreeSpins }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative; padding:8px 26px; border-radius:15px; background:linear-gradient(165deg,rgba(140,24,132,0.55),rgba(38,6,44,0.85)); box-shadow:inset 0 0 0 1px rgba(255,159,240,0.5), inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 26px rgba(0,0,0,0.5), 0 0 30px rgba(236,79,224,0.25); text-align:center; animation:fsTotalPulse 2.4s ease-in-out infinite;">
+            <div style="letter-spacing:.16em; color:#ffc9f4; font-size:9.5px; font-weight:800; font-family:'Inter',sans-serif; white-space:nowrap;">FREISPIELE GESAMT</div>
+            <div style="font-family:'Cinzel',serif; font-weight:900; font-size:32px; color:#fff; text-shadow:0 0 30px rgba(255,159,240,0.85), 0 2px 4px rgba(0,0,0,0.6); line-height:1.15; white-space:nowrap;">{{ fsTotalWinDisplay }}</div>
+            <div style="color:#ffc9f4; font-size:9.5px; font-family:'Inter',sans-serif; letter-spacing:.14em;">{{ freeSpinsLeft }} SPINS ÜBRIG</div>
+          </div>
+        </sc-if>
+      </div>
     </div>
 
     <div style="display:flex; align-items:center; gap:20px;">
@@ -406,7 +428,7 @@ class Component extends DCLogic {
     grid: new Array(30).fill(null), spinning: false, winSoFar: 0, tick: 0,
     credit: 100000, betIndex: 4, tumbleMultiplier: 0, freeSpinsLeft: 0, engineReady: false,
     muted: false, simOpen: false, simRunning: false, simProgress: 0, simStats: null, anteMode: 'none',
-    armedSpin: null, buyConfirmOpen: null, autoSpinTarget: 20, autoRemaining: 0,
+    armedSpin: null, buyConfirmOpen: null, autoSpinTarget: 20, autoRemaining: 0, fsTotalWin: 0,
     infoOpen: false, paytableOpen: false, turbo: false, shemMode: false
   };
 
@@ -581,9 +603,12 @@ class Component extends DCLogic {
     let credit = this.state.credit;
     let freeSpinsLeft = this.state.freeSpinsLeft;
     let tumbleMultiplier = this.state.tumbleMultiplier;
+    /* Running total across the whole free-spins round, shown in the bottom bar. */
+    let fsTotalWin = this.state.fsTotalWin;
 
     if (inFree) {
       credit += res.totalWin;
+      fsTotalWin += res.totalWin;
       freeSpinsLeft = res.remaining;
       tumbleMultiplier = res.globalMultiplier;
       if (res.remaining <= 0) this.freeRound = null;
@@ -595,10 +620,11 @@ class Component extends DCLogic {
         this.freeRound = new this.FreeSpinsRound(this.engine, { bet: this.currentBet(), spins: award, superMode: !!superMode });
         freeSpinsLeft = award;
         tumbleMultiplier = 0;
+        fsTotalWin = 0;
       }
     }
 
-    this.setState({ grid: res.finalGrid, spinning: false, credit, freeSpinsLeft, tumbleMultiplier });
+    this.setState({ grid: res.finalGrid, spinning: false, credit, freeSpinsLeft, tumbleMultiplier, fsTotalWin });
 
     const stillInFree = this.freeRound && !this.freeRound.finished;
     if (stillInFree) {
@@ -806,7 +832,12 @@ class Component extends DCLogic {
     const ss2CostNum = math ? bet * math.specialSpinParameters.superSpin2.costMultiplier : 0;
     const buyNormalCostNum = math ? bet * math.bonusBuyParameters.normal.costMultiplier : 0;
     const buySuperCostNum = math ? bet * math.bonusBuyParameters.super.costMultiplier : 0;
+    const anteCfg = math ? math.anteBetParameters[this.state.anteMode] : null;
+    const anteMult = anteCfg ? anteCfg.costMultiplier : 1;
+    const totalBetNum = bet * anteMult;
     const betDisplay = fmt(bet);
+    const totalBetDisplay = fmt(totalBetNum);
+    const anteActive = this.state.anteMode !== 'none';
     const armed = this.state.armedSpin;
 
     return {
@@ -817,8 +848,14 @@ class Component extends DCLogic {
       increaseBet: this.increaseBet,
       decreaseBet: this.decreaseBet,
       betDisplay,
-      betCaption: armed === 'superSpin1' ? 'SUPER SPIN 1' : armed === 'superSpin2' ? 'SUPER SPIN 2' : 'EINSATZ',
-      betCaptionValue: armed === 'superSpin1' ? fmt(ss1CostNum) : armed === 'superSpin2' ? fmt(ss2CostNum) : betDisplay,
+      betCaption: armed === 'superSpin1' ? 'SUPER SPIN 1' : armed === 'superSpin2' ? 'SUPER SPIN 2' : (anteActive ? 'EINSATZ · ' + anteCfg.label : 'EINSATZ'),
+      betCaptionValue: armed === 'superSpin1' ? fmt(ss1CostNum) : armed === 'superSpin2' ? fmt(ss2CostNum) : totalBetDisplay,
+      totalBetDisplay,
+      anteActive,
+      betBaseNote: anteActive ? betDisplay + ' × ' + anteMult : '',
+      betValueColor: (anteActive || armed) ? '#ff9ff0' : '#ffe27a',
+      betValueGlow: (anteActive || armed) ? '0 0 18px rgba(255,159,240,0.5)' : '0 0 14px rgba(255,214,102,0.4)',
+      fsTotalWinDisplay: '$' + (this.state.fsTotalWin || 0).toFixed(2),
       creditDisplay: '$' + this.state.credit.toLocaleString('de-DE', { minimumFractionDigits: 2 }),
       winDisplay: '$' + (this.state.winSoFar || 0).toFixed(2),
       tumbleMultiplier: this.state.tumbleMultiplier,
