@@ -20,10 +20,10 @@
   <meta name="ext-resource-dependency" content="./assets/symbols/topaz-hex.png">
   <meta name="ext-resource-dependency" content="./assets/shemlord-logo.png">
   <meta name="ext-resource-dependency" content="./assets/background.jpg">
-  <meta name="ext-resource-dependency" content="./assets/character.webp">
+  <meta name="ext-resource-dependency" content="./assets/character.png">
+  <script src="./slot-engine.js"></script>
   <meta name="ext-resource-dependency" content="./assets/bgm.mp3">
   <meta name="ext-resource-dependency" content="./assets/loud-sound.mp3">
-  <script src="./image-slot.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@500;600;700&family=Anton&display=swap" rel="stylesheet">
   <style>
     @keyframes reelBlur { 0%{ filter: blur(0px); } 40%{ filter: blur(6px); } 100%{ filter: blur(0px); } }
@@ -169,7 +169,7 @@
 
     <div style="display:flex; flex-direction:column; align-items:center; gap:20px;">
       <img src="./assets/shemlord-logo.png" alt="Shem Lord 3000" style="width:100%; max-width:420px; filter:drop-shadow(0 8px 18px rgba(0,0,0,0.5));" />
-      <img src="./assets/character.webp" alt="Shem Lord" style="width:100%; max-width:400px; height:600px; object-fit:contain; filter:drop-shadow(0 12px 28px rgba(0,0,0,0.55));" />
+      <img src="./assets/character.png" alt="Shem Lord" style="width:100%; max-width:400px; height:600px; object-fit:contain; filter:drop-shadow(0 12px 28px rgba(0,0,0,0.55));" />
     </div>
   </div>
 
@@ -307,13 +307,17 @@ class Component extends DCLogic {
   alive = true;
 
   async componentDidMount() {
-    const [engineMod, mathMod] = await Promise.all([import('./engine.js'), import('./gameMath.js')]);
-    this.GameEngine = engineMod.GameEngine;
-    this.FreeSpinsRound = engineMod.FreeSpinsRound;
-    this.freeSpinsForScatters = engineMod.freeSpinsForScatters;
-    this.RNG = engineMod.RNG;
-    this.SimulationEngine = engineMod.SimulationEngine;
-    this.math = (this.props.mathPreset === 'target') ? mathMod.TARGET_MATH : mathMod.DEMO_MATH;
+    /* slot-engine.js is a classic script on window, so this works both when the
+       files are served side by side and when the page is inlined into one file. */
+    let lib = window.SlotEngine;
+    for (let i = 0; !lib && i < 100; i++) { await new Promise(r => setTimeout(r, 30)); lib = window.SlotEngine; }
+    if (!lib) { console.error('SlotEngine failed to load'); return; }
+    this.GameEngine = lib.GameEngine;
+    this.FreeSpinsRound = lib.FreeSpinsRound;
+    this.freeSpinsForScatters = lib.freeSpinsForScatters;
+    this.RNG = lib.RNG;
+    this.SimulationEngine = lib.SimulationEngine;
+    this.math = (this.props.mathPreset === 'target') ? lib.TARGET_MATH : lib.DEMO_MATH;
     this.engine = new this.GameEngine(this.math, new this.RNG());
     const betLevels = this.math.betLevels;
     const startIdx = betLevels.indexOf(2) >= 0 ? betLevels.indexOf(2) : Math.floor(betLevels.length / 2);
