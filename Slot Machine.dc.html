@@ -22,6 +22,7 @@
   <meta name="ext-resource-dependency" content="./assets/background.jpg">
   <meta name="ext-resource-dependency" content="./assets/character.png">
   <meta name="ext-resource-dependency" content="./assets/flour-sprite.png">
+  <meta name="ext-resource-dependency" content="./assets/kunstwerk.png">
   <script src="./slot-engine.js"></script>
   <meta name="ext-resource-dependency" content="./assets/bgm.mp3">
   <meta name="ext-resource-dependency" content="./assets/loud-sound.mp3">
@@ -42,6 +43,11 @@
     @keyframes scatterHalo { 0%,100%{ transform:scale(.9); opacity:.45; } 50%{ transform:scale(1.12); opacity:.95; } }
     @keyframes scatterRing { 0%{ transform:scale(.8); opacity:.95; } 70%{ opacity:.15; } 100%{ transform:scale(1.4); opacity:0; } }
     @keyframes tickerRun { 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
+    @keyframes artFly1 { 0%{ transform:translate3d(-14vw,26vh,0) rotate(0deg); } 17%{ transform:translate3d(30vw,78vh,0) rotate(-150deg); } 33%{ transform:translate3d(74vw,22vh,0) rotate(-260deg); } 50%{ transform:translate3d(96vw,68vh,0) rotate(-360deg); } 67%{ transform:translate3d(46vw,6vh,0) rotate(-470deg); } 84%{ transform:translate3d(8vw,56vh,0) rotate(-580deg); } 100%{ transform:translate3d(-14vw,26vh,0) rotate(-710deg); } }
+    @keyframes artFly2 { 0%{ transform:translate3d(92vw,88vh,0) rotate(0deg); } 15%{ transform:translate3d(50vw,14vh,0) rotate(160deg); } 30%{ transform:translate3d(4vw,66vh,0) rotate(280deg); } 47%{ transform:translate3d(34vw,98vh,0) rotate(380deg); } 63%{ transform:translate3d(82vw,36vh,0) rotate(490deg); } 81%{ transform:translate3d(99vw,2vh,0) rotate(600deg); } 100%{ transform:translate3d(92vw,88vh,0) rotate(720deg); } }
+    @keyframes artFly3 { 0%{ transform:translate3d(34vw,-12vh,0) rotate(0deg); } 16%{ transform:translate3d(80vw,44vh,0) rotate(-130deg); } 34%{ transform:translate3d(44vw,90vh,0) rotate(-240deg); } 51%{ transform:translate3d(-6vw,48vh,0) rotate(-340deg); } 68%{ transform:translate3d(18vw,10vh,0) rotate(-450deg); } 85%{ transform:translate3d(66vw,72vh,0) rotate(-560deg); } 100%{ transform:translate3d(34vw,-12vh,0) rotate(-680deg); } }
+    @keyframes artFly4 { 0%{ transform:translate3d(98vw,46vh,0) rotate(0deg); } 19%{ transform:translate3d(56vw,92vh,0) rotate(140deg); } 36%{ transform:translate3d(6vw,30vh,0) rotate(250deg); } 53%{ transform:translate3d(30vw,-8vh,0) rotate(350deg); } 70%{ transform:translate3d(74vw,18vh,0) rotate(460deg); } 87%{ transform:translate3d(94vw,74vh,0) rotate(570deg); } 100%{ transform:translate3d(98vw,46vh,0) rotate(700deg); } }
+    @keyframes artFly5 { 0%{ transform:translate3d(14vw,98vh,0) rotate(0deg); } 14%{ transform:translate3d(64vw,48vh,0) rotate(-170deg); } 29%{ transform:translate3d(96vw,6vh,0) rotate(-290deg); } 46%{ transform:translate3d(44vw,32vh,0) rotate(-390deg); } 62%{ transform:translate3d(2vw,80vh,0) rotate(-500deg); } 80%{ transform:translate3d(38vw,62vh,0) rotate(-610deg); } 100%{ transform:translate3d(14vw,98vh,0) rotate(-740deg); } }
     @keyframes flourFly1 { 0%{ transform:translate3d(-14vw,72vh,0) rotate(0deg); } 12%{ transform:translate3d(11vw,10vh,0) rotate(90deg); } 26%{ transform:translate3d(38vw,64vh,0) rotate(180deg); } 41%{ transform:translate3d(67vw,14vh,0) rotate(260deg); } 57%{ transform:translate3d(92vw,58vh,0) rotate(340deg); } 72%{ transform:translate3d(58vw,84vh,0) rotate(430deg); } 87%{ transform:translate3d(20vw,26vh,0) rotate(520deg); } 100%{ transform:translate3d(-14vw,72vh,0) rotate(610deg); } }
     @keyframes flourFly2 { 0%{ transform:translate3d(96vw,18vh,0) rotate(0deg); } 15%{ transform:translate3d(64vw,78vh,0) rotate(-100deg); } 30%{ transform:translate3d(28vw,22vh,0) rotate(-190deg); } 46%{ transform:translate3d(4vw,66vh,0) rotate(-280deg); } 62%{ transform:translate3d(40vw,88vh,0) rotate(-360deg); } 79%{ transform:translate3d(78vw,34vh,0) rotate(-460deg); } 100%{ transform:translate3d(96vw,18vh,0) rotate(-560deg); } }
     @keyframes flourFly3 { 0%{ transform:translate3d(42vw,-12vh,0) rotate(0deg); } 14%{ transform:translate3d(8vw,40vh,0) rotate(120deg); } 29%{ transform:translate3d(34vw,86vh,0) rotate(230deg); } 45%{ transform:translate3d(74vw,52vh,0) rotate(320deg); } 61%{ transform:translate3d(90vw,6vh,0) rotate(410deg); } 78%{ transform:translate3d(56vw,30vh,0) rotate(520deg); } 100%{ transform:translate3d(42vw,-12vh,0) rotate(650deg); } }
@@ -53,7 +59,7 @@
   </style>
 </helmet>
 
-<div style="position:relative; width:100vw; min-height:100vh; margin:0; background: linear-gradient(180deg, rgba(10,6,26,0.35), rgba(10,6,26,0.55)), url('./assets/background.jpg') center center / cover no-repeat; font-family:'Inter',sans-serif; display:flex; flex-direction:column; justify-content:center; padding:24px; gap:16px; box-sizing:border-box; overflow:visible;">
+<div style="position:relative; width:100vw; min-height:100vh; margin:0; background: radial-gradient(ellipse at 50% 40%, rgba(8,4,22,0.42), rgba(5,2,16,0.86) 78%), linear-gradient(180deg, rgba(6,3,18,0.72), rgba(5,2,14,0.8)), url('./assets/background.jpg') center center / cover no-repeat; font-family:'Inter',sans-serif; display:flex; flex-direction:column; justify-content:center; padding:24px; gap:16px; box-sizing:border-box; overflow:visible;">
 
   <audio ref="{{ setAudioRef }}" src="./assets/bgm.mp3" loop="{{ true }}" style="display:none;"></audio>
 
@@ -62,12 +68,15 @@
   </sc-if>
 
   <div style="position:fixed; inset:0; pointer-events:none; z-index:12; overflow:hidden;">
-    <sc-for list="{{ flourPiles }}" as="pile" hint-placeholder-count="20">
+    <sc-for list="{{ flourPiles }}" as="pile" hint-placeholder-count="0">
       <img src="./assets/flour-sprite.png" alt="" style="position:absolute; top:0; left:0; width:{{ pile.size }}; height:auto; opacity:0.92; filter:drop-shadow(0 6px 14px rgba(0,0,0,0.45)); animation:{{ pile.anim }};will-change:transform;" />
+    </sc-for>
+    <sc-for list="{{ artPieces }}" as="art" hint-placeholder-count="0">
+      <img src="./assets/kunstwerk.png" alt="" style="position:absolute; top:0; left:0; width:{{ art.size }}; height:auto; opacity:0.9; filter:drop-shadow(0 6px 16px rgba(0,0,0,0.5)); animation:{{ art.anim }};will-change:transform;" />
     </sc-for>
   </div>
 
-  <div style="position:relative; display:grid; grid-template-columns:minmax(260px,340px) minmax(280px,1fr) minmax(240px,320px); gap:clamp(16px,3vw,56px); align-items:center; justify-content:center; z-index:1; max-width:1600px; margin:0 auto; width:100%; box-sizing:border-box; padding:0 16px;">
+  <div style="position:relative; display:grid; grid-template-columns:minmax(0,420px) minmax(280px,1fr) minmax(0,420px); gap:clamp(16px,3vw,56px); align-items:center; justify-content:center; z-index:1; max-width:1600px; margin:0 auto; width:100%; box-sizing:border-box; padding:0 16px;">
 
     <div style="display:flex; flex-direction:column; align-items:center; gap:16px; width:100%;">
       <sc-if value="{{ inFreeSpins }}" hint-placeholder-val="{{ false }}">
@@ -81,38 +90,48 @@
         </div>
       </sc-if>
       <sc-if value="{{ showControls }}" hint-placeholder-val="{{ true }}">
-        <div style="background:rgba(0,0,0,0.4); border:2px solid #ffe27a; border-radius:14px; padding:16px; width:100%; box-sizing:border-box; display:flex; flex-direction:column; gap:12px;">
+        <div style="position:relative; background:linear-gradient(165deg,rgba(46,24,82,0.78),rgba(12,6,32,0.88)); backdrop-filter:blur(14px); border-radius:20px; padding:20px; width:100%; box-sizing:border-box; display:flex; flex-direction:column; gap:18px; box-shadow:0 22px 54px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,226,122,0.35), inset 0 1px 0 rgba(255,255,255,0.14);">
+          <div style="position:absolute; inset:0; border-radius:20px; padding:1px; background:linear-gradient(160deg,rgba(255,243,196,0.7),transparent 32%,transparent 68%,rgba(255,214,102,0.45)); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;"></div>
           <div>
-            <div style="font-family:'Cinzel',serif; font-weight:900; font-size:12px; color:#ffe27a; letter-spacing:1px; margin-bottom:6px;">ANTE BET</div>
-            <div style="display:flex; gap:4px; margin-bottom:6px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+              <div style="width:3px; height:14px; border-radius:2px; background:linear-gradient(180deg,#fff3c4,#c9922f); box-shadow:0 0 8px rgba(255,214,102,0.7);"></div>
+              <div style="font-family:'Cinzel',serif; font-weight:900; font-size:12.5px; color:#ffe27a; letter-spacing:.16em;">ANTE BET</div>
+            </div>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
               <sc-for list="{{ anteOptions }}" as="opt" hint-placeholder-count="3">
-                <button onclick="{{ opt.select }}" style="flex:1; padding:6px 2px; border-radius:6px; border:2px solid #ffe27a; background:{{ opt.bg }}; color:{{ opt.color }}; font-family:'Cinzel',serif; font-weight:700; font-size:10px; cursor:pointer;">{{ opt.label }}</button>
+                <button onclick="{{ opt.select }}" style="flex:1; padding:8px 2px; border-radius:9px; border:2px solid {{ opt.border }}; background:{{ opt.bg }}; color:{{ opt.color }}; font-family:'Cinzel',serif; font-weight:900; font-size:10.5px; letter-spacing:.06em; cursor:pointer; transition:all .2s cubic-bezier(.2,.9,.3,1); box-shadow:{{ opt.shadow }};" style-hover="transform:translateY(-2px); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 18px rgba(255,214,102,0.5);" style-active="transform:translateY(0) scale(.97);">{{ opt.label }}</button>
               </sc-for>
             </div>
-            <div style="color:#c9b8e6; font-size:10px; line-height:1.35;">{{ anteDescription }}</div>
+            <div style="color:#bdaede; font-size:10.5px; line-height:1.45;">{{ anteDescription }}</div>
           </div>
-          <div style="height:1px; background:rgba(255,226,122,0.25);"></div>
+          <div style="height:1px; background:linear-gradient(90deg,transparent,rgba(255,226,122,0.35),transparent);"></div>
           <div>
-            <div style="font-family:'Cinzel',serif; font-weight:900; font-size:12px; color:#8fd3ff; letter-spacing:1px; margin-bottom:6px;">SUPER SPINS</div>
-            <button onclick="{{ armSuperSpin1 }}" style="width:100%; text-align:left; padding:7px 9px; border-radius:8px; border:2px solid {{ ss1Border }}; background:{{ ss1Bg }}; color:#fff; cursor:pointer; margin-bottom:6px; box-sizing:border-box; opacity:{{ buyDisabledOpacity }};">
-              <div style="display:flex; justify-content:space-between; font-family:'Cinzel',serif; font-weight:700; font-size:10.5px;"><span>SUPER SPIN 1</span><span style="color:#ffe27a;">{{ superSpin1Cost }}</span></div>
-              <div style="color:#c9d8ea; font-size:9.5px; margin-top:3px; line-height:1.3;">{{ superSpin1Desc }}</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+              <div style="width:3px; height:14px; border-radius:2px; background:linear-gradient(180deg,#d6efff,#3f8fc4); box-shadow:0 0 8px rgba(143,211,255,0.7);"></div>
+              <div style="font-family:'Cinzel',serif; font-weight:900; font-size:12.5px; color:#8fd3ff; letter-spacing:.16em;">SUPER SPINS</div>
+            </div>
+            <button onclick="{{ armSuperSpin1 }}" style="width:100%; text-align:left; padding:10px 11px; border-radius:11px; border:2px solid {{ ss1Border }}; background:{{ ss1Bg }}; color:#fff; cursor:pointer; margin-bottom:8px; box-sizing:border-box; opacity:{{ buyDisabledOpacity }}; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);" style-hover="transform:translateY(-2px); border-color:#d6efff; background:rgba(46,110,168,0.42); box-shadow:0 10px 24px rgba(0,0,0,0.4), 0 0 20px rgba(143,211,255,0.4);" style-active="transform:translateY(0) scale(.985);">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; font-family:'Cinzel',serif; font-weight:900; font-size:11px; letter-spacing:.05em;"><span>SUPER SPIN 1</span><span style="color:#ffe27a; font-size:12px;">{{ superSpin1Cost }}</span></div>
+              <div style="color:#c1d6ea; font-size:10px; margin-top:4px; line-height:1.4;">{{ superSpin1Desc }}</div>
             </button>
-            <button onclick="{{ armSuperSpin2 }}" style="width:100%; text-align:left; padding:7px 9px; border-radius:8px; border:2px solid {{ ss2Border }}; background:{{ ss2Bg }}; color:#fff; cursor:pointer; box-sizing:border-box; opacity:{{ buyDisabledOpacity }};">
-              <div style="display:flex; justify-content:space-between; font-family:'Cinzel',serif; font-weight:700; font-size:10.5px;"><span>SUPER SPIN 2</span><span style="color:#ffe27a;">{{ superSpin2Cost }}</span></div>
-              <div style="color:#c9d8ea; font-size:9.5px; margin-top:3px; line-height:1.3;">{{ superSpin2Desc }}</div>
+            <button onclick="{{ armSuperSpin2 }}" style="width:100%; text-align:left; padding:10px 11px; border-radius:11px; border:2px solid {{ ss2Border }}; background:{{ ss2Bg }}; color:#fff; cursor:pointer; box-sizing:border-box; opacity:{{ buyDisabledOpacity }}; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);" style-hover="transform:translateY(-2px); border-color:#d6efff; background:rgba(46,110,168,0.42); box-shadow:0 10px 24px rgba(0,0,0,0.4), 0 0 20px rgba(143,211,255,0.4);" style-active="transform:translateY(0) scale(.985);">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; font-family:'Cinzel',serif; font-weight:900; font-size:11px; letter-spacing:.05em;"><span>SUPER SPIN 2</span><span style="color:#ffe27a; font-size:12px;">{{ superSpin2Cost }}</span></div>
+              <div style="color:#c1d6ea; font-size:10px; margin-top:4px; line-height:1.4;">{{ superSpin2Desc }}</div>
             </button>
           </div>
-          <div style="height:1px; background:rgba(255,226,122,0.25);"></div>
+          <div style="height:1px; background:linear-gradient(90deg,transparent,rgba(255,138,138,0.35),transparent);"></div>
           <div>
-            <div style="font-family:'Cinzel',serif; font-weight:900; font-size:12px; color:#ff8a8a; letter-spacing:1px; margin-bottom:6px;">FREISPIELE KAUFEN</div>
-            <button onclick="{{ openBuyNormal }}" style="width:100%; text-align:left; padding:7px 9px; border-radius:8px; border:2px solid rgba(255,138,138,0.5); background:rgba(138,31,31,0.35); color:#fff; cursor:pointer; margin-bottom:6px; box-sizing:border-box; opacity:{{ buyDisabledOpacity }};">
-              <div style="display:flex; justify-content:space-between; font-family:'Cinzel',serif; font-weight:700; font-size:10.5px;"><span>NORMAL</span><span style="color:#ffe27a;">{{ buyNormalCost }}</span></div>
-              <div style="color:#e8c9c9; font-size:9.5px; margin-top:3px; line-height:1.3;">{{ buyNormalDesc }}</div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+              <div style="width:3px; height:14px; border-radius:2px; background:linear-gradient(180deg,#ffc9c9,#b83a3a); box-shadow:0 0 8px rgba(255,138,138,0.7);"></div>
+              <div style="font-family:'Cinzel',serif; font-weight:900; font-size:12.5px; color:#ff8a8a; letter-spacing:.16em;">FREISPIELE KAUFEN</div>
+            </div>
+            <button onclick="{{ openBuyNormal }}" style="width:100%; text-align:left; padding:10px 11px; border-radius:11px; border:2px solid rgba(255,138,138,0.55); background:linear-gradient(150deg,rgba(150,34,34,0.42),rgba(74,14,32,0.5)); color:#fff; cursor:pointer; margin-bottom:8px; box-sizing:border-box; opacity:{{ buyDisabledOpacity }}; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);" style-hover="transform:translateY(-2px); border-color:#ffc9c9; box-shadow:0 10px 24px rgba(0,0,0,0.45), 0 0 22px rgba(255,138,138,0.45);" style-active="transform:translateY(0) scale(.985);">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; font-family:'Cinzel',serif; font-weight:900; font-size:11px; letter-spacing:.05em;"><span>NORMAL</span><span style="color:#ffe27a; font-size:12px;">{{ buyNormalCost }}</span></div>
+              <div style="color:#eec6c6; font-size:10px; margin-top:4px; line-height:1.4;">{{ buyNormalDesc }}</div>
             </button>
-            <button onclick="{{ openBuySuper }}" style="width:100%; text-align:left; padding:7px 9px; border-radius:8px; border:2px solid rgba(255,138,138,0.5); background:rgba(138,31,31,0.35); color:#fff; cursor:pointer; box-sizing:border-box; opacity:{{ buyDisabledOpacity }};">
-              <div style="display:flex; justify-content:space-between; font-family:'Cinzel',serif; font-weight:700; font-size:10.5px;"><span>SUPER</span><span style="color:#ffe27a;">{{ buySuperCost }}</span></div>
-              <div style="color:#e8c9c9; font-size:9.5px; margin-top:3px; line-height:1.3;">{{ buySuperDesc }}</div>
+            <button onclick="{{ openBuySuper }}" style="width:100%; text-align:left; padding:10px 11px; border-radius:11px; border:2px solid rgba(255,138,138,0.55); background:linear-gradient(150deg,rgba(178,28,120,0.4),rgba(74,14,52,0.55)); color:#fff; cursor:pointer; box-sizing:border-box; opacity:{{ buyDisabledOpacity }}; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);" style-hover="transform:translateY(-2px); border-color:#ff8ade; box-shadow:0 10px 24px rgba(0,0,0,0.45), 0 0 22px rgba(255,138,222,0.5);" style-active="transform:translateY(0) scale(.985);">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; font-family:'Cinzel',serif; font-weight:900; font-size:11px; letter-spacing:.05em;"><span>SUPER</span><span style="color:#ffe27a; font-size:12px;">{{ buySuperCost }}</span></div>
+              <div style="color:#eec6c6; font-size:10px; margin-top:4px; line-height:1.4;">{{ buySuperDesc }}</div>
             </button>
           </div>
         </div>
@@ -162,7 +181,7 @@
                     </div>
                     <div style="position:absolute; bottom:2%; left:0; right:0; text-align:center; font-family:'Cinzel',serif; font-size:min(10px,16%); font-weight:900; color:#ffe27a; text-shadow:0 1px 2px #000;">WILD</div>
                   </sc-if>
-                  <sc-if value="{{ cell.img }}" hint-placeholder-val="{{ false }}">
+                  <sc-if value="{{ cell.hasImg }}" hint-placeholder-val="{{ false }}">
                     <img src="{{ cell.img }}" alt="{{ cell.type }}" style="width:{{ cell.imgSize }}; height:{{ cell.imgSize }}; object-fit:contain; display:block; margin:auto; filter:{{ cell.imgFilter }};" />
                     <sc-if value="{{ cell.isScatter }}" hint-placeholder-val="{{ false }}">
                       <div style="position:absolute; bottom:2%; left:0; right:0; text-align:center; font-family:'Cinzel',serif; font-size:min(10px,16%); font-weight:900; color:#ffe27a; text-shadow:0 1px 2px #000;">SCATTER</div>
@@ -176,56 +195,60 @@
           </div>
         </div>
       </div>
-      <div style="font-family:'Inter',sans-serif; font-weight:600; font-size:16px; color:#c9b8e6; text-align:center;">FÜR TURBODREHUNG LEERTASTE DRÜCKEN</div>
+      <button onclick="{{ toggleTurbo }}" title="Turbo-Drehungen" style="display:flex; align-items:center; gap:9px; margin:0 auto; padding:9px 20px; border-radius:999px; border:2px solid {{ turboBorder }}; background:{{ turboBg }}; color:{{ turboColor }}; font-family:'Cinzel',serif; font-weight:900; font-size:11.5px; letter-spacing:.18em; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:{{ turboShadow }};" style-hover="transform:translateY(-2px) scale(1.04); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 26px rgba(255,214,102,0.6);" style-active="transform:translateY(0) scale(.97);">
+        <span style="font-size:14px;">⚡</span>TURBO {{ turboLabel }}
+      </button>
     </div>
 
-    <div style="display:flex; flex-direction:column; align-items:center; gap:20px;">
-      <img src="./assets/shemlord-logo.png" alt="Shem Lord 3000" style="width:100%; max-width:420px; filter:drop-shadow(0 8px 18px rgba(0,0,0,0.5));" />
-      <img src="./assets/character.png" alt="Shem Lord" style="width:100%; max-width:400px; height:600px; object-fit:contain; filter:drop-shadow(0 12px 28px rgba(0,0,0,0.55));" />
+    <div style="display:flex; flex-direction:column; align-items:center; gap:22px;">
+      <img src="./assets/shemlord-logo.png" alt="Shem Lord 3000" style="width:100%; display:block; transition:filter .35s ease, transform .35s cubic-bezier(.2,.9,.3,1); filter:drop-shadow(0 0 1px #ffe27a) drop-shadow(0 0 2px #ffd76a) drop-shadow(0 0 14px rgba(255,214,102,0.65)) drop-shadow(0 10px 22px rgba(0,0,0,0.6));" style-hover="transform:translateY(-4px) scale(1.02); filter:drop-shadow(0 0 1px #fff3c4) drop-shadow(0 0 3px #ffe27a) drop-shadow(0 0 28px rgba(255,214,102,0.9)) drop-shadow(0 14px 28px rgba(0,0,0,0.65));" />
+      <img src="./assets/character.png" alt="Shem Lord" style="width:100%; height:min(52vh,620px); object-fit:contain; display:block; transition:filter .35s ease, transform .35s cubic-bezier(.2,.9,.3,1); filter:drop-shadow(0 0 1px #ffe27a) drop-shadow(0 0 2px #ffd76a) drop-shadow(0 0 16px rgba(255,214,102,0.6)) drop-shadow(0 14px 30px rgba(0,0,0,0.6));" style-hover="transform:translateY(-4px) scale(1.02); filter:drop-shadow(0 0 1px #fff3c4) drop-shadow(0 0 3px #ffe27a) drop-shadow(0 0 30px rgba(255,214,102,0.9)) drop-shadow(0 18px 36px rgba(0,0,0,0.65));" />
     </div>
   </div>
 
-  <div style="position:relative; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 30px; background:rgba(0,0,0,0.35); border-radius:16px; z-index:1; flex-wrap:wrap;">
-    <div style="display:flex; align-items:center; gap:18px; color:#dbeeff; font-size:18px;">
-      <div style="width:42px; height:42px; border-radius:50%; border:2px solid #ffe27a; display:flex; align-items:center; justify-content:center; font-size:22px;">≡</div>
-      <div style="width:42px; height:42px; border-radius:50%; border:2px solid #ffe27a; display:flex; align-items:center; justify-content:center; font-size:20px;">i</div>
-      <div onclick="{{ toggleMute }}" style="width:42px; height:42px; border-radius:50%; border:2px solid #ffe27a; display:flex; align-items:center; justify-content:center; font-size:18px; cursor:pointer; opacity:{{ muteOpacity }};">♪</div>
-      <div onclick="{{ openSim }}" style="width:42px; height:42px; border-radius:50%; border:2px solid #ffe27a; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; cursor:pointer;">SIM</div>
-      <div style="font-family:'Inter',sans-serif; font-size:18px;">
-        <div>GUTHABEN <b style="color:#ffe27a;">{{ creditDisplay }}</b></div>
-        <div>{{ betCaption }} <b style="color:#ffe27a;">{{ betCaptionValue }}</b></div>
+  <div style="position:relative; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 30px; background:linear-gradient(180deg,rgba(30,16,58,0.72),rgba(8,4,22,0.86)); backdrop-filter:blur(16px); border-radius:20px; z-index:1; flex-wrap:wrap; box-shadow:0 -6px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,226,122,0.3), inset 0 1px 0 rgba(255,255,255,0.12); max-width:1600px; margin:0 auto; width:100%; box-sizing:border-box;">
+    <div style="display:flex; align-items:center; gap:14px; color:#dbeeff; font-size:18px;">
+      <button onclick="{{ openPaytable }}" title="Auszahlungstabelle" style="width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,226,122,0.7); background:linear-gradient(160deg,rgba(58,31,92,0.7),rgba(18,10,46,0.85)); color:#ffe27a; display:flex; align-items:center; justify-content:center; font-size:21px; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 22px rgba(255,214,102,0.55), inset 0 1px 0 rgba(255,255,255,0.3);" style-active="transform:translateY(0) scale(.97);">≡</button>
+      <button onclick="{{ openInfo }}" title="Spielinfos" style="width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,226,122,0.7); background:linear-gradient(160deg,rgba(58,31,92,0.7),rgba(18,10,46,0.85)); color:#ffe27a; display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:22px; font-weight:900; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 22px rgba(255,214,102,0.55), inset 0 1px 0 rgba(255,255,255,0.3);" style-active="transform:translateY(0) scale(.97);">i</button>
+      <button onclick="{{ toggleMute }}" title="Musik" style="width:46px; height:46px; border-radius:50%; border:2px solid rgba(255,226,122,0.7); background:linear-gradient(160deg,rgba(58,31,92,0.7),rgba(18,10,46,0.85)); color:#ffe27a; display:flex; align-items:center; justify-content:center; font-size:19px; cursor:pointer; opacity:{{ muteOpacity }}; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 22px rgba(255,214,102,0.55), inset 0 1px 0 rgba(255,255,255,0.3);" style-active="transform:translateY(0) scale(.97);">♪</button>
+      <button onclick="{{ openSim }}" title="RTP-Simulation" style="width:46px; height:46px; border-radius:50%; border:2px solid rgba(143,211,255,0.7); background:linear-gradient(160deg,rgba(24,58,92,0.7),rgba(10,20,46,0.85)); color:#8fd3ff; display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:12px; font-weight:900; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#d6efff; color:#d6efff; box-shadow:0 0 22px rgba(143,211,255,0.55), inset 0 1px 0 rgba(255,255,255,0.3);" style-active="transform:translateY(0) scale(.97);">SIM</button>
+      <div style="width:1px; height:38px; background:linear-gradient(180deg,transparent,rgba(255,226,122,0.4),transparent);"></div>
+      <div style="font-family:'Inter',sans-serif; font-size:17px; line-height:1.5;">
+        <div style="letter-spacing:.06em; color:#a99cc4; font-size:11px; font-weight:700;">GUTHABEN</div>
+        <div style="font-family:'Cinzel',serif; font-weight:900; font-size:22px; color:#ffe27a; text-shadow:0 0 16px rgba(255,214,102,0.45);">{{ creditDisplay }}</div>
+        <div style="color:#c9b8e6; font-size:12px;">{{ betCaption }} <b style="color:#ffe27a;">{{ betCaptionValue }}</b></div>
       </div>
     </div>
 
     <div style="text-align:center;">
-      <div style="font-family:'Cinzel',serif; font-weight:900; font-size:32px; color:#ffe27a;">WIN {{ winDisplay }}</div>
+      <div style="font-family:'Cinzel',serif; font-weight:900; font-size:34px; color:#ffe27a; text-shadow:0 0 28px rgba(255,214,102,0.5), 0 2px 4px rgba(0,0,0,0.6); letter-spacing:.04em;">WIN {{ winDisplay }}</div>
       <sc-if value="{{ inFreeSpins }}" hint-placeholder-val="{{ false }}">
         <div style="font-family:'Inter',sans-serif; font-size:16px; color:#dbeeff;">FREE SPINS LEFT {{ freeSpinsLeft }}</div>
       </sc-if>
     </div>
 
     <div style="display:flex; align-items:center; gap:20px;">
-      <button onclick="{{ decreaseBet }}" style="width:48px; height:48px; border-radius:50%; border:2px solid #ffe27a; background:transparent; color:#ffe27a; font-size:24px; cursor:pointer;">−</button>
-      <button onclick="{{ handleSpin }}" style="width:92px; height:92px; border-radius:50%; border:5px solid #ffe27a; background:radial-gradient(circle at 35% 30%, #2a2a2a, #000); color:#ffe27a; font-size:38px; cursor:pointer; display:flex; align-items:center; justify-content:center; animation:{{ spinIconAnim }};" style-hover="transform:scale(1.05);">↻</button>
-      <button onclick="{{ increaseBet }}" style="width:48px; height:48px; border-radius:50%; border:2px solid #ffe27a; background:transparent; color:#ffe27a; font-size:24px; cursor:pointer;">+</button>
+      <button onclick="{{ decreaseBet }}" style="width:50px; height:50px; border-radius:50%; border:2px solid rgba(255,226,122,0.75); background:linear-gradient(160deg,rgba(58,31,92,0.6),rgba(14,7,36,0.85)); color:#ffe27a; font-size:26px; cursor:pointer; transition:all .2s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 22px rgba(255,214,102,0.55);" style-active="transform:translateY(0) scale(.95);">−</button>
+      <button onclick="{{ handleSpin }}" style="width:96px; height:96px; border-radius:50%; border:5px solid #ffe27a; background:radial-gradient(circle at 35% 28%, #3a3a3a, #050505 72%); color:#ffe27a; font-size:40px; cursor:pointer; display:flex; align-items:center; justify-content:center; animation:{{ spinIconAnim }}; transition:box-shadow .25s ease, border-color .25s ease, transform .18s cubic-bezier(.2,.9,.3,1); box-shadow:0 0 0 3px rgba(255,226,122,0.16), 0 12px 30px rgba(0,0,0,0.6), inset 0 2px 10px rgba(255,255,255,0.12);" style-hover="transform:scale(1.07); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 0 6px rgba(255,226,122,0.22), 0 0 46px rgba(255,214,102,0.7), 0 14px 34px rgba(0,0,0,0.6), inset 0 2px 10px rgba(255,255,255,0.18);" style-active="transform:scale(.96);">↻</button>
+      <button onclick="{{ increaseBet }}" style="width:50px; height:50px; border-radius:50%; border:2px solid rgba(255,226,122,0.75); background:linear-gradient(160deg,rgba(58,31,92,0.6),rgba(14,7,36,0.85)); color:#ffe27a; font-size:26px; cursor:pointer; transition:all .2s cubic-bezier(.2,.9,.3,1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14);" style-hover="transform:translateY(-3px) scale(1.08); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 22px rgba(255,214,102,0.55);" style-active="transform:translateY(0) scale(.95);">+</button>
       <div style="display:flex; flex-direction:column; align-items:center; gap:4px; color:#dbeeff; font-size:11px; font-weight:700;">
         <div>AUTOPLAY {{ autoplayCountLabel }}</div>
         <sc-if value="{{ autoplayIdle }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex; align-items:center; gap:6px;">
             <input type="range" min="10" max="200" step="10" value="{{ autoSpinTarget }}" oninput="{{ setAutoSpinTarget }}" style="width:70px; accent-color:#ffe27a;" />
-            <button onclick="{{ startAutoplay }}" style="width:30px; height:30px; border-radius:50%; border:2px solid #ffe27a; background:transparent; color:#ffe27a; cursor:pointer; font-size:13px;">▶</button>
+            <button onclick="{{ startAutoplay }}" style="width:32px; height:32px; border-radius:50%; border:2px solid rgba(255,226,122,0.8); background:linear-gradient(160deg,rgba(58,31,92,0.6),rgba(14,7,36,0.85)); color:#ffe27a; cursor:pointer; font-size:13px; transition:all .2s cubic-bezier(.2,.9,.3,1);" style-hover="transform:scale(1.15); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 18px rgba(255,214,102,0.6);" style-active="transform:scale(.94);">▶</button>
           </div>
         </sc-if>
         <sc-if value="{{ autoplayRunning }}" hint-placeholder-val="{{ false }}">
-          <button onclick="{{ stopAutoplay }}" style="width:30px; height:30px; border-radius:50%; border:2px solid #ff8a8a; background:rgba(138,31,31,0.4); color:#ff8a8a; cursor:pointer; font-size:13px;">■</button>
+          <button onclick="{{ stopAutoplay }}" style="width:32px; height:32px; border-radius:50%; border:2px solid #ff8a8a; background:rgba(138,31,31,0.45); color:#ff8a8a; cursor:pointer; font-size:13px; transition:all .2s cubic-bezier(.2,.9,.3,1);" style-hover="transform:scale(1.15); border-color:#ffc9c9; color:#ffc9c9; box-shadow:0 0 18px rgba(255,138,138,0.6);" style-active="transform:scale(.94);">■</button>
         </sc-if>
       </div>
     </div>
   </div>
 
-  <a href="https://kubabonus.com/" target="_blank" rel="noopener" style="position:relative; display:block; width:100%; max-width:1600px; margin:0 auto; overflow:hidden; border-radius:12px; background:linear-gradient(90deg,rgba(245,197,66,.16),rgba(255,46,166,.14) 50%,rgba(245,197,66,.16)); border:1px solid rgba(245,197,66,.34); box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 22px rgba(0,0,0,.5); z-index:1; text-decoration:none;">
-    <div style="display:flex; width:max-content; animation:tickerRun 22s linear infinite; will-change:transform;">
-      <sc-for list="{{ tickerRepeats }}" as="rep" hint-placeholder-count="2">
+  <a href="https://kubabonus.com/" target="_blank" rel="noopener" style="position:relative; display:block; width:100%; overflow:hidden; border-radius:12px; background:linear-gradient(90deg,rgba(245,197,66,.16),rgba(255,46,166,.14) 50%,rgba(245,197,66,.16)); border:1px solid rgba(245,197,66,.34); box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 22px rgba(0,0,0,.5); z-index:1; text-decoration:none; transition:box-shadow .25s ease, border-color .25s ease;" style-hover="border-color:rgba(245,197,66,.8); box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 8px 30px rgba(0,0,0,.55), 0 0 34px rgba(245,197,66,.4);">
+    <div style="display:flex; width:max-content; animation:tickerRun 66s linear infinite; will-change:transform;">
+      <sc-for list="{{ tickerRepeats }}" as="rep" hint-placeholder-count="0">
         <div style="display:flex; align-items:center; gap:34px; padding:7px 17px; white-space:nowrap;">
           <span style="font-family:Anton,sans-serif; font-size:15px; letter-spacing:.14em; color:#ffe9a8; text-shadow:0 0 16px rgba(245,197,66,.7);">BESTER BONUS AUF KUBABONUS.COM</span>
           <span style="font-family:Anton,sans-serif; font-size:15px; letter-spacing:.14em; color:#ff8ade; text-shadow:0 0 16px rgba(255,46,166,.6);">BESTER BONUS AUF KUBABONUS.COM</span>
@@ -236,14 +259,75 @@
     </div>
   </a>
 
+  <sc-if value="{{ paytableOpen }}" hint-placeholder-val="{{ false }}">
+    <div onclick="{{ closePaytable }}" style="position:fixed; inset:0; background:radial-gradient(ellipse at 50% 40%, rgba(24,10,52,0.72), rgba(0,0,0,0.86)); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:30; padding:24px; box-sizing:border-box;">
+      <div style="position:relative; padding:3px; border-radius:26px; background:linear-gradient(150deg,#fff3c4,#e8b23a 22%,#8a5c14 48%,#f6d78a 70%,#a8721f 100%); box-shadow:0 40px 100px rgba(0,0,0,0.75), 0 0 60px rgba(255,214,102,0.22); width:min(94vw,620px); max-height:88vh; box-sizing:border-box;">
+        <div style="background:linear-gradient(165deg,#2a1650,#100826); border-radius:23px; padding:26px 28px; max-height:calc(88vh - 6px); overflow-y:auto; box-sizing:border-box;">
+          <button onclick="{{ closePaytable }}" style="position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,226,122,0.7); background:rgba(14,7,36,0.8); color:#ffe27a; cursor:pointer; font-size:15px; z-index:2; transition:all .2s cubic-bezier(.2,.9,.3,1);" style-hover="transform:rotate(90deg) scale(1.12); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 18px rgba(255,214,102,0.6);">✕</button>
+          <div style="font-family:'Cinzel',serif; font-weight:900; font-size:24px; color:#ffe27a; letter-spacing:.1em; text-align:center; text-shadow:0 0 24px rgba(255,214,102,0.45);">AUSZAHLUNGEN</div>
+          <div style="text-align:center; color:#bdaede; font-size:11.5px; margin-top:6px; letter-spacing:.05em;">Cluster-Gewinn × Einsatz — ab 8 gleichen Symbolen, überall auf dem Feld</div>
+          <div style="display:grid; grid-template-columns:56px 1fr 1fr 1fr; gap:8px 12px; align-items:center; margin-top:20px; font-family:'Cinzel',serif; font-size:10.5px; font-weight:900; color:#8f7fb8; letter-spacing:.12em;">
+            <div></div><div style="text-align:right;">8+</div><div style="text-align:right;">12+</div><div style="text-align:right;">30</div>
+          </div>
+          <div style="height:1px; background:linear-gradient(90deg,transparent,rgba(255,226,122,0.4),transparent); margin:8px 0 4px;"></div>
+          <sc-for list="{{ paytableRows }}" as="row" hint-placeholder-count="0">
+            <div style="display:grid; grid-template-columns:56px 1fr 1fr 1fr; gap:8px 12px; align-items:center; padding:7px 8px; border-radius:10px; transition:background .18s ease, transform .18s cubic-bezier(.2,.9,.3,1);" style-hover="background:rgba(255,226,122,0.09); transform:translateX(4px);">
+              <div style="width:48px; height:48px; border-radius:10px; background:linear-gradient(160deg,rgba(255,255,255,0.08),rgba(0,0,0,0.28)); box-shadow:inset 0 0 0 1px {{ row.color }}; display:flex; align-items:center; justify-content:center;">
+                <img src="{{ row.img }}" alt="" style="width:84%; height:84%; object-fit:contain; filter:{{ row.filter }};" />
+              </div>
+              <div style="text-align:right; font-family:'Cinzel',serif; font-weight:900; font-size:15px; color:#e6dcff;">{{ row.t8 }}</div>
+              <div style="text-align:right; font-family:'Cinzel',serif; font-weight:900; font-size:15px; color:#ffe9a8;">{{ row.t12 }}</div>
+              <div style="text-align:right; font-family:'Cinzel',serif; font-weight:900; font-size:15px; color:#ffe27a; text-shadow:0 0 14px rgba(255,214,102,0.5);">{{ row.t30 }}</div>
+            </div>
+          </sc-for>
+          <div style="display:flex; gap:12px; margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,226,122,0.25);">
+            <div style="flex:1; padding:12px; border-radius:12px; background:rgba(255,226,122,0.08); box-shadow:inset 0 0 0 1px rgba(255,226,122,0.3);">
+              <div style="font-family:'Cinzel',serif; font-weight:900; font-size:11px; color:#ffe27a; letter-spacing:.1em; margin-bottom:5px;">WILD</div>
+              <div style="color:#c9b8e6; font-size:10.5px; line-height:1.45;">Ersetzt jedes Zahlsymbol und zählt für jeden Cluster mit.</div>
+            </div>
+            <div style="flex:1; padding:12px; border-radius:12px; background:rgba(236,79,224,0.09); box-shadow:inset 0 0 0 1px rgba(236,79,224,0.32);">
+              <div style="font-family:'Cinzel',serif; font-weight:900; font-size:11px; color:#ff8ade; letter-spacing:.1em; margin-bottom:5px;">ORBS 2×–500×</div>
+              <div style="color:#c9b8e6; font-size:10.5px; line-height:1.45;">Alle Orbs auf dem Feld werden addiert und am Rundenende angewendet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ infoOpen }}" hint-placeholder-val="{{ false }}">
+    <div onclick="{{ closeInfo }}" style="position:fixed; inset:0; background:radial-gradient(ellipse at 50% 40%, rgba(24,10,52,0.72), rgba(0,0,0,0.86)); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:30; padding:24px; box-sizing:border-box;">
+      <div style="position:relative; padding:3px; border-radius:26px; background:linear-gradient(150deg,#fff3c4,#e8b23a 22%,#8a5c14 48%,#f6d78a 70%,#a8721f 100%); box-shadow:0 40px 100px rgba(0,0,0,0.75), 0 0 60px rgba(255,214,102,0.22); width:min(94vw,600px); max-height:88vh; box-sizing:border-box;">
+        <div style="background:linear-gradient(165deg,#2a1650,#100826); border-radius:23px; padding:26px 28px; max-height:calc(88vh - 6px); overflow-y:auto; box-sizing:border-box;">
+          <button onclick="{{ closeInfo }}" style="position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,226,122,0.7); background:rgba(14,7,36,0.8); color:#ffe27a; cursor:pointer; font-size:15px; z-index:2; transition:all .2s cubic-bezier(.2,.9,.3,1);" style-hover="transform:rotate(90deg) scale(1.12); border-color:#fff3c4; color:#fff3c4; box-shadow:0 0 18px rgba(255,214,102,0.6);">✕</button>
+          <div style="text-align:center;">
+            <img src="./assets/shemlord-logo.png" alt="" style="width:min(70%,260px); display:block; margin:0 auto 10px; filter:drop-shadow(0 6px 16px rgba(0,0,0,0.6));" />
+            <div style="font-family:'Cinzel',serif; font-weight:900; font-size:13px; color:#ffe27a; letter-spacing:.22em;">SPIELREGELN</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:2px; margin-top:20px;">
+            <sc-for list="{{ infoFacts }}" as="fact" hint-placeholder-count="10">
+              <div style="display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:baseline; padding:10px 10px; border-radius:10px; transition:background .18s ease, transform .18s cubic-bezier(.2,.9,.3,1);" style-hover="background:rgba(255,226,122,0.08); transform:translateX(4px);">
+                <div style="font-family:'Cinzel',serif; font-weight:900; font-size:10.5px; color:#ffe27a; letter-spacing:.1em;">{{ fact.k }}</div>
+                <div style="color:#d3c6ee; font-size:12px; line-height:1.5;">{{ fact.v }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,226,122,0.25); text-align:center; color:#8f7fb8; font-size:10.5px; line-height:1.5;">Demo ohne Echtgeld. Alle Ergebnisse stammen aus dem eingebauten RNG — nachprüfbar über den SIM-Button.</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ simOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:20;">
-      <div style="background:linear-gradient(160deg,#241546,#120a2e); border:3px solid #ffe27a; border-radius:20px; padding:32px; width:min(90vw,420px); text-align:center; box-shadow:0 30px 80px rgba(0,0,0,0.6); position:relative; box-sizing:border-box;">
-        <button onclick="{{ closeSim }}" style="position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:50%; border:2px solid #ffe27a; background:transparent; color:#ffe27a; cursor:pointer; font-size:16px;">✕</button>
-        <div style="font-family:'Cinzel',serif; font-weight:900; font-size:22px; color:#ffe27a; margin-bottom:18px;">SIMULATION</div>
+    <div style="position:fixed; inset:0; background:radial-gradient(ellipse at 50% 40%, rgba(24,10,52,0.72), rgba(0,0,0,0.86)); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:20; padding:24px; box-sizing:border-box;">
+      <div style="position:relative; padding:3px; border-radius:24px; background:linear-gradient(150deg,#d6efff,#5fa8d8 24%,#1d4e70 50%,#bfe4ff 74%,#3f8fc4 100%); box-shadow:0 40px 100px rgba(0,0,0,0.75), 0 0 56px rgba(143,211,255,0.24); width:min(90vw,430px); box-sizing:border-box;">
+      <div style="background:linear-gradient(165deg,#1a2450,#0a0e26); border-radius:21px; padding:32px; text-align:center; position:relative; box-sizing:border-box;">
+        <button onclick="{{ closeSim }}" style="position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:2px solid rgba(143,211,255,0.7); background:rgba(10,14,38,0.8); color:#8fd3ff; cursor:pointer; font-size:15px; transition:all .2s cubic-bezier(.2,.9,.3,1);" style-hover="transform:rotate(90deg) scale(1.12); border-color:#d6efff; color:#d6efff; box-shadow:0 0 18px rgba(143,211,255,0.6);">✕</button>
+        <div style="font-family:'Cinzel',serif; font-weight:900; font-size:23px; color:#8fd3ff; letter-spacing:.12em; margin-bottom:6px; text-shadow:0 0 24px rgba(143,211,255,0.45);">SIMULATION</div>
+        <div style="color:#8b9ec4; font-size:11px; margin-bottom:18px; letter-spacing:.04em;">RNG-Lauf über die echte Spiel-Mathematik</div>
         <div style="display:flex; gap:10px; justify-content:center; margin-bottom:20px;">
-          <button onclick="{{ runSim100k }}" style="flex:1; padding:10px; border-radius:8px; border:2px solid #ffe27a; background:transparent; color:#ffe27a; font-weight:700; cursor:pointer;">100K SPINS</button>
-          <button onclick="{{ runSim1m }}" style="flex:1; padding:10px; border-radius:8px; border:2px solid #ffe27a; background:transparent; color:#ffe27a; font-weight:700; cursor:pointer;">1 MIO SPINS</button>
+          <button onclick="{{ runSim100k }}" style="flex:1; padding:11px; border-radius:10px; border:2px solid rgba(143,211,255,0.7); background:linear-gradient(160deg,rgba(24,58,92,0.6),rgba(10,20,46,0.8)); color:#8fd3ff; font-family:'Cinzel',serif; font-weight:900; font-size:11.5px; letter-spacing:.06em; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1);" style-hover="transform:translateY(-2px); border-color:#d6efff; color:#d6efff; box-shadow:0 10px 24px rgba(0,0,0,0.45), 0 0 22px rgba(143,211,255,0.5);" style-active="transform:translateY(0) scale(.97);">100K SPINS</button>
+          <button onclick="{{ runSim1m }}" style="flex:1; padding:11px; border-radius:10px; border:2px solid rgba(143,211,255,0.7); background:linear-gradient(160deg,rgba(24,58,92,0.6),rgba(10,20,46,0.8)); color:#8fd3ff; font-family:'Cinzel',serif; font-weight:900; font-size:11.5px; letter-spacing:.06em; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1);" style-hover="transform:translateY(-2px); border-color:#d6efff; color:#d6efff; box-shadow:0 10px 24px rgba(0,0,0,0.45), 0 0 22px rgba(143,211,255,0.5);" style-active="transform:translateY(0) scale(.97);">1 MIO SPINS</button>
         </div>
         <sc-if value="{{ simRunning }}" hint-placeholder-val="{{ false }}">
           <div style="color:#dbeeff; font-size:14px; margin-bottom:10px;">Läuft… {{ simProgressPct }}</div>
@@ -260,20 +344,23 @@
           </div>
         </sc-if>
       </div>
+      </div>
     </div>
   </sc-if>
 
   <sc-if value="{{ buyConfirmOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:25;">
-      <div style="background:linear-gradient(160deg,#241546,#120a2e); border:3px solid #ffe27a; border-radius:20px; padding:32px; width:min(90vw,420px); text-align:center; box-shadow:0 30px 80px rgba(0,0,0,0.6); box-sizing:border-box;">
-        <div style="font-family:'Cinzel',serif; font-weight:900; font-size:20px; color:#ffe27a; margin-bottom:10px;">FREISPIELE KAUFEN</div>
-        <div style="color:#dbeeff; font-size:15px; margin-bottom:10px;">Kosten: {{ buyConfirmCost }}</div>
-        <div style="color:#c9b8e6; font-size:14px; margin-bottom:22px; line-height:1.4;">Hättest von dem Geld auch Shem kaufen können.</div>
+    <div style="position:fixed; inset:0; background:radial-gradient(ellipse at 50% 40%, rgba(48,10,32,0.7), rgba(0,0,0,0.88)); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:25; padding:24px; box-sizing:border-box;">
+      <div style="position:relative; padding:3px; border-radius:24px; background:linear-gradient(150deg,#fff3c4,#e8b23a 22%,#8a5c14 48%,#f6d78a 70%,#a8721f 100%); box-shadow:0 40px 100px rgba(0,0,0,0.78), 0 0 60px rgba(255,214,102,0.24); width:min(90vw,430px); box-sizing:border-box;">
+      <div style="background:linear-gradient(165deg,#2a1650,#100826); border-radius:21px; padding:32px; text-align:center; box-sizing:border-box;">
+        <div style="font-family:'Cinzel',serif; font-weight:900; font-size:21px; color:#ffe27a; letter-spacing:.1em; margin-bottom:14px; text-shadow:0 0 24px rgba(255,214,102,0.45);">FREISPIELE KAUFEN</div>
+        <div style="display:inline-block; padding:8px 20px; border-radius:999px; background:rgba(255,226,122,0.1); box-shadow:inset 0 0 0 1px rgba(255,226,122,0.35); font-family:'Cinzel',serif; font-weight:900; font-size:17px; color:#fff3c4; margin-bottom:16px;">{{ buyConfirmCost }}</div>
+        <div style="color:#c9b8e6; font-size:14px; margin-bottom:24px; line-height:1.5;">Hättest von dem Geld auch Shem kaufen können.</div>
         <div style="display:flex; flex-direction:column; gap:10px;">
-          <button onclick="{{ confirmBuy }}" style="padding:12px; border-radius:10px; border:2px solid #ffe27a; background:linear-gradient(135deg,#ffe27a,#c9922f); color:#5a2b0c; font-family:'Cinzel',serif; font-weight:900; font-size:14px; cursor:pointer;">KAUFEN</button>
-          <button onclick="{{ closeBuyConfirm }}" style="padding:12px; border-radius:10px; border:2px solid rgba(255,255,255,0.4); background:transparent; color:#fff; font-family:'Cinzel',serif; font-weight:700; font-size:14px; cursor:pointer;">ABBRECHEN</button>
-          <button onclick="{{ giftLukas }}" style="padding:12px; border-radius:10px; border:2px solid #ff8ade; background:rgba(255,138,222,0.15); color:#ff8ade; font-family:'Cinzel',serif; font-weight:700; font-size:14px; cursor:pointer;">LUKAS GELD SCHENKEN</button>
+          <button onclick="{{ confirmBuy }}" style="padding:13px; border-radius:12px; border:2px solid #fff3c4; background:linear-gradient(140deg,#fff3c4,#e0b13c 55%,#b8801f); color:#5a2b0c; font-family:'Cinzel',serif; font-weight:900; font-size:14px; letter-spacing:.08em; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1); box-shadow:0 8px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.6);" style-hover="transform:translateY(-3px); box-shadow:0 14px 32px rgba(0,0,0,0.5), 0 0 34px rgba(255,214,102,0.7), inset 0 1px 0 rgba(255,255,255,0.7);" style-active="transform:translateY(0) scale(.98);">KAUFEN</button>
+          <button onclick="{{ closeBuyConfirm }}" style="padding:13px; border-radius:12px; border:2px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.04); color:#e6dcff; font-family:'Cinzel',serif; font-weight:700; font-size:14px; letter-spacing:.08em; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1);" style-hover="transform:translateY(-2px); border-color:rgba(255,255,255,0.7); background:rgba(255,255,255,0.1); color:#fff;" style-active="transform:translateY(0) scale(.98);">ABBRECHEN</button>
+          <button onclick="{{ giftLukas }}" style="padding:13px; border-radius:12px; border:2px solid #ff8ade; background:linear-gradient(140deg,rgba(255,138,222,0.22),rgba(120,20,90,0.35)); color:#ff8ade; font-family:'Cinzel',serif; font-weight:900; font-size:14px; letter-spacing:.08em; cursor:pointer; transition:all .22s cubic-bezier(.2,.9,.3,1);" style-hover="transform:translateY(-3px); color:#ffd0f2; border-color:#ffd0f2; box-shadow:0 12px 30px rgba(0,0,0,0.5), 0 0 32px rgba(255,138,222,0.65);" style-active="transform:translateY(0) scale(.98);">LUKAS GELD SCHENKEN</button>
         </div>
+      </div>
       </div>
     </div>
   </sc-if>
@@ -312,8 +399,52 @@ class Component extends DCLogic {
     grid: new Array(30).fill(null), spinning: false, winSoFar: 0, tick: 0,
     credit: 100000, betIndex: 4, tumbleMultiplier: 0, freeSpinsLeft: 0, engineReady: false,
     muted: false, simOpen: false, simRunning: false, simProgress: 0, simStats: null, anteMode: 'none',
-    armedSpin: null, buyConfirmOpen: null, autoSpinTarget: 20, autoRemaining: 0
+    armedSpin: null, buyConfirmOpen: null, autoSpinTarget: 20, autoRemaining: 0,
+    infoOpen: false, paytableOpen: false, turbo: false
   };
+
+  toggleTurbo = () => this.setState(s => ({ turbo: !s.turbo }));
+
+  openInfo = () => this.setState({ infoOpen: true });
+  closeInfo = () => this.setState({ infoOpen: false });
+  openPaytable = () => this.setState({ paytableOpen: true });
+  closePaytable = () => this.setState({ paytableOpen: false });
+
+  /* Rows for the paytable overlay: our own art plus the 8+/12+/30 tiers from the math. */
+  paytableRows() {
+    if (!this.math) return [];
+    const order = ['p4', 'p3', 'p2', 'p1', 'J', 'Q', 'K', 'A', 'low5', 'low4'];
+    return order.map(key => {
+      const def = SYMBOL_ART[key];
+      const tiers = this.math.paytable[key] || [];
+      const at = n => { let m = 0; for (const [min, v] of tiers) if (n >= min) m = v; return m; };
+      return {
+        img: ART[def.art],
+        filter: def.filter || 'none',
+        color: SYMBOL_COLOR[key] || '#ffe27a',
+        t8: at(8) + 'x',
+        t12: at(12) + 'x',
+        t30: at(30) + 'x'
+      };
+    });
+  }
+
+  infoFacts() {
+    const m = this.math;
+    if (!m) return [];
+    return [
+      { k: 'RASTER', v: '6 × 5, Cluster-Pays ab 8 gleichen Symbolen' },
+      { k: 'RTP', v: (m.rtpTarget * 100).toFixed(1) + '% (Ziel) — per SIM nachprüfbar' },
+      { k: 'MAX WIN', v: m.maxWin + '× Einsatz' },
+      { k: 'TUMBLE', v: 'Gewinnsymbole verschwinden, neue fallen nach — bis kein Gewinn mehr entsteht' },
+      { k: 'MULTIPLIKATOR-ORBS', v: '2× bis 500×. Alle Orbs auf dem Feld werden addiert und am Rundenende auf den Gewinn angewendet' },
+      { k: 'WILD', v: 'Ersetzt jedes Zahlsymbol und zählt für jeden Cluster mit' },
+      { k: 'SCATTER', v: '4+ Shem-Lord-Logos starten ' + (m.scatterTrigger[4] || 15) + ' Freispiele und zahlen zusätzlich direkt aus' },
+      { k: 'FREISPIELE', v: 'Multiplikatoren werden nicht zurückgesetzt, sondern über alle Spins aufaddiert. Max. ' + m.maxFreeSpins + ' Spins' },
+      { k: 'ANTE BET', v: 'Höherer Einsatz für bis zu 2× häufigere Freispiel-Trigger' },
+      { k: 'TURBO', v: 'Turbo-Button unter dem Spielfeld — kürzt alle Animationen auf ein Drittel' }
+    ];
+  }
   timers = [];
   freeRound = null;
   alive = true;
@@ -341,7 +472,10 @@ class Component extends DCLogic {
 
   currentBet() { return this.math ? this.math.betLevels[this.state.betIndex] : 2; }
 
-  sleep(ms) { return new Promise(res => { const t = setTimeout(res, ms); this.timers.push(t); }); }
+  sleep(ms) {
+    const f = this.state.turbo ? 0.32 : 1;
+    return new Promise(res => { const t = setTimeout(res, Math.round(ms * f)); this.timers.push(t); });
+  }
 
   tickWin(from, to, duration) {
     return new Promise(resolve => {
@@ -405,11 +539,8 @@ class Component extends DCLogic {
 
   handleSpin = async () => {
     if (!this.state.engineReady || this.state.spinning) return;
-    if (this.state.armedSpin) {
-      const key = this.state.armedSpin;
-      this.setState({ armedSpin: null });
-      return this.buySpecialSpin(key);
-    }
+    /* Stays latched until the user toggles it off again. */
+    if (this.state.armedSpin) return this.buySpecialSpin(this.state.armedSpin);
     if (this.audioEl && this.audioEl.paused) this.audioEl.play().catch(() => {});
     this.setState({ spinning: true, winSoFar: 0 });
     const inFree = this.freeRound && !this.freeRound.finished;
@@ -617,13 +748,13 @@ class Component extends DCLogic {
     const col = i % COLS, row = Math.floor(i / COLS);
     const cellAnim = cell && cell.fresh ? (this.state.tick % 2 === 0 ? 'dropA' : 'dropB') + ' 1.15s cubic-bezier(.22,.68,0,1.02) ' + (col * 0.1 + (ROWS - 1 - row) * 0.03).toFixed(2) + 's both' : 'none';
     const cellOpacity = cell && cell.collected ? 0.35 : 1;
-    const base = { cellAnim, cellOpacity, orbRingDur: '1.9s', isScatter: false, isMult: false, isWild: false, img: null, imgSize: '82%', imgFilter: 'none', multValue: null, win: !!(cell && cell.win), winColor: '#ffe27a', bg: CELL_BG };
-    if (!cell) return Object.assign(base, { img: ART[SYMBOL_ART.low4.art] });
-    if (cell.t === 'scatter') return Object.assign(base, { img: SCATTER_IMG, imgSize: '92%', isScatter: true });
+    const base = { cellAnim, cellOpacity, orbRingDur: '1.9s', isScatter: false, isMult: false, isWild: false, img: null, hasImg: false, imgSize: '82%', imgFilter: 'none', multValue: null, win: !!(cell && cell.win), winColor: '#ffe27a', bg: CELL_BG };
+    if (!cell) return Object.assign(base, { img: ART[SYMBOL_ART.low4.art], hasImg: true });
+    if (cell.t === 'scatter') return Object.assign(base, { img: SCATTER_IMG, hasImg: true, imgSize: '92%', isScatter: true });
     if (cell.t === 'wild') return Object.assign(base, { isWild: true, winColor: '#ffd76a' });
     if (cell.t === 'mult') return Object.assign(base, { isMult: true, multValue: cell.v, imgFilter: cell.collected ? 'grayscale(0.6)' : 'none', orbRingDur: cell.v >= 100 ? '1.1s' : '1.9s' });
     const def = SYMBOL_ART[cell.s] || SYMBOL_ART.low4;
-    return Object.assign(base, { img: ART[def.art], imgFilter: def.filter || 'none', winColor: SYMBOL_COLOR[cell.s] || '#ffe27a' });
+    return Object.assign(base, { img: ART[def.art], hasImg: true, imgFilter: def.filter || 'none', winColor: SYMBOL_COLOR[cell.s] || '#ffe27a' });
   }
 
   renderVals() {
@@ -669,12 +800,31 @@ class Component extends DCLogic {
         triggerFreq: '1/' + Math.round(this.state.simStats.triggerFrequency || 0),
         maxWin: Math.round(this.state.simStats.maxWinX || 0) + 'x'
       } : null,
-      anteOptions: math ? ['none', 'ante1', 'ante2'].map(key => ({
-        label: math.anteBetParameters[key].label,
-        select: () => this.setAnte(key),
-        bg: this.state.anteMode === key ? '#ffe27a' : 'transparent',
-        color: this.state.anteMode === key ? '#5a2b0c' : '#ffe27a'
-      })) : [],
+      anteOptions: math ? ['none', 'ante1', 'ante2'].map(key => {
+        const on = this.state.anteMode === key;
+        return {
+          label: math.anteBetParameters[key].label,
+          select: () => this.setAnte(key),
+          bg: on ? 'linear-gradient(160deg,#fff3c4,#e0b13c)' : 'linear-gradient(160deg,rgba(58,31,92,0.5),rgba(14,7,36,0.7))',
+          color: on ? '#5a2b0c' : '#ffe27a',
+          border: on ? '#fff3c4' : 'rgba(255,226,122,0.55)',
+          shadow: on ? '0 0 20px rgba(255,214,102,0.6), inset 0 1px 0 rgba(255,255,255,0.5)' : 'inset 0 1px 0 rgba(255,255,255,0.12)'
+        };
+      }) : [],
+      toggleTurbo: this.toggleTurbo,
+      turboLabel: this.state.turbo ? 'AN' : 'AUS',
+      turboBorder: this.state.turbo ? '#fff3c4' : 'rgba(255,226,122,0.45)',
+      turboBg: this.state.turbo ? 'linear-gradient(140deg,#fff3c4,#e0b13c 55%,#b8801f)' : 'linear-gradient(160deg,rgba(58,31,92,0.5),rgba(14,7,36,0.7))',
+      turboColor: this.state.turbo ? '#5a2b0c' : '#9b8bc4',
+      turboShadow: this.state.turbo ? '0 0 26px rgba(255,214,102,0.6), inset 0 1px 0 rgba(255,255,255,0.55)' : 'inset 0 1px 0 rgba(255,255,255,0.1)',
+      openInfo: this.openInfo,
+      closeInfo: this.closeInfo,
+      infoOpen: this.state.infoOpen,
+      openPaytable: this.openPaytable,
+      closePaytable: this.closePaytable,
+      paytableOpen: this.state.paytableOpen,
+      paytableRows: this.paytableRows(),
+      infoFacts: this.infoFacts(),
       anteDescription: !math ? '' : {
         none: 'Normale Trigger-Chance auf die Freispiele.',
         ante1: math.anteBetParameters.ante1.costMultiplier + '× Einsatz — ' + math.anteBetParameters.ante1.scatterFactor + '× höhere Trigger-Chance.',
@@ -709,28 +859,22 @@ class Component extends DCLogic {
       autoplayCountLabel: this.state.autoRemaining > 0 ? (this.state.autoRemaining + 1) + '/' + this.state.autoSpinTarget : String(this.state.autoSpinTarget),
       startAutoplay: this.startAutoplay,
       stopAutoplay: this.stopAutoplay,
-      tickerRepeats: [0, 1],
+      tickerRepeats: [0, 1, 2, 3, 4, 5],
       flourPiles: [
         { size: '132px', anim: 'flourFly1 19s cubic-bezier(.45,.05,.55,.95) infinite' },
         { size: '96px', anim: 'flourFly2 24s cubic-bezier(.4,.1,.6,.9) infinite' },
         { size: '158px', anim: 'flourFly3 27s cubic-bezier(.5,.05,.5,.95) infinite' },
         { size: '84px', anim: 'flourFly4 21s cubic-bezier(.42,.08,.58,.92) infinite' },
         { size: '116px', anim: 'flourFly5 31s cubic-bezier(.48,.06,.52,.94) infinite' },
-        { size: '104px', anim: 'flourFly1 18s cubic-bezier(.44,.07,.56,.93) infinite -6s' },
-        { size: '142px', anim: 'flourFly2 29s cubic-bezier(.46,.04,.54,.96) infinite -11s' },
-        { size: '78px', anim: 'flourFly3 26s cubic-bezier(.41,.09,.59,.91) infinite -17s' },
-        { size: '124px', anim: 'flourFly4 22s cubic-bezier(.47,.05,.53,.95) infinite -4s' },
-        { size: '92px', anim: 'flourFly5 33s cubic-bezier(.43,.08,.57,.92) infinite -21s' },
-        { size: '150px', anim: 'flourFly1 23s cubic-bezier(.45,.05,.55,.95) infinite -8s' },
-        { size: '88px', anim: 'flourFly2 28s cubic-bezier(.4,.1,.6,.9) infinite -14s' },
-        { size: '168px', anim: 'flourFly3 20s cubic-bezier(.5,.05,.5,.95) infinite -2s' },
-        { size: '110px', anim: 'flourFly4 32s cubic-bezier(.42,.08,.58,.92) infinite -19s' },
-        { size: '74px', anim: 'flourFly5 25s cubic-bezier(.48,.06,.52,.94) infinite -25s' },
-        { size: '136px', anim: 'flourFly1 34s cubic-bezier(.44,.07,.56,.93) infinite -9s' },
-        { size: '100px', anim: 'flourFly2 17s cubic-bezier(.46,.04,.54,.96) infinite -13s' },
-        { size: '120px', anim: 'flourFly3 30s cubic-bezier(.41,.09,.59,.91) infinite -28s' },
-        { size: '82px', anim: 'flourFly4 35s cubic-bezier(.47,.05,.53,.95) infinite -5s' },
-        { size: '146px', anim: 'flourFly5 23s cubic-bezier(.43,.08,.57,.92) infinite -16s' }
+        { size: '142px', anim: 'flourFly1 29s cubic-bezier(.44,.07,.56,.93) infinite -11s' }
+      ],
+      artPieces: [
+        { size: '140px', anim: 'artFly1 22s cubic-bezier(.45,.05,.55,.95) infinite 0s' },
+        { size: '102px', anim: 'artFly2 26s cubic-bezier(.4,.1,.6,.9) infinite -7s' },
+        { size: '168px', anim: 'artFly3 19s cubic-bezier(.5,.05,.5,.95) infinite -13s' },
+        { size: '88px', anim: 'artFly4 30s cubic-bezier(.42,.08,.58,.92) infinite -3s' },
+        { size: '124px', anim: 'artFly5 24s cubic-bezier(.48,.06,.52,.94) infinite -18s' },
+        { size: '152px', anim: 'artFly1 33s cubic-bezier(.44,.07,.56,.93) infinite -9s' }
       ]
     };
   }
